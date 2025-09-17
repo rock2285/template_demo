@@ -1,0 +1,20 @@
+<html>
+	<body>
+	<form method="post" action="/"> 
+  {% csrf_token %}
+    Name: <input type="text" name="name"><br/>
+    Number: <input type="text" name="number"><br/>
+    <input type="submit">
+  </form>
+  <p>{{message}}</p>
+  <table >
+    <tr><th>Name</th><th>Number</th></tr>
+    {% for i in data %}
+    <tr><td style="border: solid 1px">{{i.name}}</td>
+        <td style="border: solid 1px">{{i.number}}</td>
+    </tr>
+    {% endfor %}
+  </table>
+	</body>
+</html>
+
